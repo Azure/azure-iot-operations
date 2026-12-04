@@ -9,6 +9,15 @@ meant for publicly sharing the releases of AIO and not shared development of AIO
 Please see the [Azure IoT Operations documentation](https://aka.ms/AIOdocs) for more information. To learn how to 
 deploy AIO, see the [Deploy to cluster documentation](https://learn.microsoft.com/en-us/azure/iot-operations/deploy-iot-ops/howto-deploy-iot-operations?tabs=github#deploy-extensions).
 
+## Deployment and monitoring assets
+
+- [Unified observability dashboard](samples/observability/instructions.md): Grafana
+  dashboard combining Azure IoT Operations metrics and logs.
+- [Tanzu configuration](samples/tanzu-config/README.md): namespace Pod Security
+  Admission configuration for Tanzu deployments.
+- [ACSA configuration](samples/acsa-config/README.md): Kubernetes role binding for
+  the Azure Arc Kubernetes resource bridge.
+
 ## Trademarks
 This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is 
 subject to and must follow [Microsoft’s Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general). Use of Microsoft trademarks or logos in modified versions of this
