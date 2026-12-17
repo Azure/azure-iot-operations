@@ -5,8 +5,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.44.1.10279",
-      "templateHash": "11146307182624867673"
+      "version": "0.49.2.45890",
+      "templateHash": "7807931422758929596"
     }
   },
   "definitions": {
@@ -1055,8 +1055,8 @@
   },
   "variables": {
     "VERSIONS": {
-      "certManager": "1.2.3",
-      "secretStore": "1.6.1"
+      "certManager": "1.3.0",
+      "secretStore": "1.7.1"
     },
     "TRAINS": {
       "certManager": "stable",

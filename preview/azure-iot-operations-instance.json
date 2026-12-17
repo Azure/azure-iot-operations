@@ -5,8 +5,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.44.1.10279",
-      "templateHash": "7747459336784210864"
+      "version": "0.49.2.45890",
+      "templateHash": "5741616091556681725"
     }
   },
   "definitions": {
@@ -1134,7 +1134,7 @@
             "value": "[if(or(empty(parameters('identities')), equals(length(filter(parameters('identities'), lambda('id', not(empty(lambdaVariables('id')))))), 0)), createObject('type', 'None'), createObject('type', 'UserAssigned', 'userAssignedIdentities', toObject(filter(parameters('identities'), lambda('identity', not(empty(lambdaVariables('identity'))))), lambda('identity', lambdaVariables('identity')), lambda('identity', createObject()))))]"
           },
           "metadata": {
-            "description": "Builds a UserAssigned identity object for the given array of identities.\nIf the list is empty, it will return {type: 'None'}\ne.g\n```bicep\nvar identites = ['/subscriptions/.../id1', '/subscriptions/.../id2']\noutput userIdentities object = buildUserIdentities(identites)\n// The output will be:\n// {\n//   \"type\": \"UserAssigned\",\n//   \"userAssignedIdentities\": {\n//     \"/subscriptions/.../id1\": {},\n//     \"/subscriptions/.../id2\": {}\n//   }\n// }\n}\n",
+            "description": "Builds a UserAssigned identity object for the given array of identities.\nIf the list is empty, it will return {type: 'None'}\ne.g.\n```bicep\nvar identities = ['/subscriptions/.../id1', '/subscriptions/.../id2']\noutput userIdentities object = buildIdentity(identities)\n// The output will be:\n// {\n//   \"type\": \"UserAssigned\",\n//   \"userAssignedIdentities\": {\n//     \"/subscriptions/.../id1\": {},\n//     \"/subscriptions/.../id2\": {}\n//   }\n// }\n```\n",
             "__bicep_imported_from!": {
               "sourceTemplate": "utils.bicep"
             }
@@ -1149,7 +1149,7 @@
             },
             "value": [
               {
-                "action": "ToolCall",
+                "action": "tool-call",
                 "principal": {
                   "principalType": "Role",
                   "role": "Reader"
@@ -1177,6 +1177,7 @@
                   "list_brokers",
                   "get_broker",
                   "broker_details",
+                  "broker_metadata",
                   "list_dataflows",
                   "get_dataflow",
                   "dataflow_details",
@@ -1186,7 +1187,7 @@
                 ]
               },
               {
-                "action": "ToolCall",
+                "action": "tool-call",
                 "principal": {
                   "principalType": "Role",
                   "role": "DataReader"
@@ -1197,7 +1198,7 @@
                 ]
               },
               {
-                "action": "ToolCall",
+                "action": "tool-call",
                 "principal": {
                   "principalType": "Role",
                   "role": "Admin"
@@ -1209,7 +1210,7 @@
             ]
           },
           "metadata": {
-            "description": "Returns the default Role-based MCP authorization policy rules (aio-mcp-policy-v1).",
+            "description": "Returns the default Role-based MCP authorization policy rules (aio-mcp-policy-v1). Shared by the instance deployment (azure-iot-operations-instance.bicep) and the MCP E2E test fixture (aio-mcp.bicep) so both stay in sync.",
             "__bicep_imported_from!": {
               "sourceTemplate": "utils.bicep"
             }
@@ -1298,7 +1299,7 @@
       "$ref": "#/definitions/_1.Features",
       "nullable": true,
       "metadata": {
-        "description": "AIO Instance features. MCP defaults to Preview when omitted, including template redeployments; set mcp.mode to Disabled to opt out."
+        "description": "AIO instance features. MCP defaults to Preview; set features.mcp.mode to Disabled to opt out."
       }
     },
     "sku": {
@@ -1309,7 +1310,7 @@
       ],
       "nullable": true,
       "metadata": {
-        "description": "AIO Instance SKU name. Leave unset for the RP default."
+        "description": "AIO Instance SKU name. Leave unset to retain the existing SKU or use the RP default for new instances."
       }
     },
     "brokerConfig": {
@@ -1342,6 +1343,20 @@
         "description": "Instance count for the default dataflow profile. The default is 1."
       }
     },
+    "enableGdsManager": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable the OPC UA GDS Manager. Disable this for single-node test clusters."
+      }
+    },
+    "enableEdgeRegistry": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Create the Edge Registry ARM resource (instances/edgeRegistries/default). The AIO operator reports the Edge Registry service health on it.\nThe resource type is registered for 2026-12-01-preview. Defaults to false until a health-reporting Edge Registry chart is pinned and validated.\n"
+      }
+    },
     "advancedConfig": {
       "$ref": "#/definitions/_1.AdvancedConfig",
       "defaultValue": {},
@@ -1352,8 +1367,8 @@
   },
   "variables": {
     "VERSIONS": {
-      "iotOperations": "1.6.0-preview.60",
-      "connectors": "1.5.22"
+      "iotOperations": "1.6.0-preview.115",
+      "connectors": "1.6.1-preview.4"
     },
     "TRAINS": {
       "iotOperations": "preview"
@@ -1401,6 +1416,7 @@
       "connectors.values.mqttBroker.serviceAccountTokenAudience": "[variables('MQTT_SETTINGS').serviceAccountAudience]",
       "connectors.values.securityPki.applicationUri": "[format('urn:microsoft.com:aio:opc:ua:broker:{0}', variables('AIO_EXTENSION_SUFFIX'))]",
       "connectors.values.securityPki.subjectName": "[format('CN=aio-opc-opcuabroker-{0}', variables('AIO_EXTENSION_SUFFIX'))]",
+      "connectors.values.gdsManager.enabled": "[if(parameters('enableGdsManager'), 'true', 'false')]",
       "dataFlows.values.tinyKube.mqttBroker.hostName": "[variables('MQTT_SETTINGS').brokerListenerHost]",
       "dataFlows.values.tinyKube.mqttBroker.port": "[variables('MQTT_SETTINGS').brokerListenerPort]",
       "dataFlows.values.tinyKube.mqttBroker.authentication.serviceAccountTokenAudience": "[variables('MQTT_SETTINGS').serviceAccountAudience]",
@@ -1463,7 +1479,7 @@
     },
     "aioInstance": {
       "type": "Microsoft.IoTOperations/instances",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH')))]",
       "location": "[parameters('clusterLocation')]",
       "extendedLocation": "[variables('extendedLocation')]",
@@ -1483,7 +1499,7 @@
     },
     "broker": {
       "type": "Microsoft.IoTOperations/instances/brokers",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1512,7 +1528,7 @@
     },
     "brokerAuthn": {
       "type": "Microsoft.IoTOperations/instances/brokers/authentications",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}/{2}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default', 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1534,7 +1550,7 @@
     },
     "brokerListener": {
       "type": "Microsoft.IoTOperations/instances/brokers/listeners",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}/{2}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default', 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1565,7 +1581,7 @@
     },
     "dataflowProfile": {
       "type": "Microsoft.IoTOperations/instances/dataflowProfiles",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1579,7 +1595,7 @@
     },
     "dataflowEndpoint": {
       "type": "Microsoft.IoTOperations/instances/dataflowEndpoints",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1605,7 +1621,7 @@
     },
     "artifactRegistryEndpoint": {
       "type": "Microsoft.IoTOperations/instances/registryEndpoints",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1622,7 +1638,7 @@
     },
     "opcUaConnectorTemplate": {
       "type": "Microsoft.IoTOperations/instances/akriConnectorTemplates",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), variables('opcUaConnectorTemplateName'))]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1663,9 +1679,21 @@
         "customLocation"
       ]
     },
+    "edgeRegistry": {
+      "condition": "[parameters('enableEdgeRegistry')]",
+      "type": "Microsoft.IoTOperations/instances/edgeRegistries",
+      "apiVersion": "2026-12-01-preview",
+      "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'default')]",
+      "extendedLocation": "[variables('extendedLocation')]",
+      "properties": {},
+      "dependsOn": [
+        "aioInstance",
+        "customLocation"
+      ]
+    },
     "mcpDefaultPolicy": {
       "type": "Microsoft.IoTOperations/instances/mcpAuthorizationPolicies",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'aio-mcp-policy-v1')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
@@ -1678,7 +1706,7 @@
     },
     "mcpAioConnection": {
       "type": "Microsoft.IoTOperations/instances/mcpServerConnections",
-      "apiVersion": "2026-11-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "name": "[format('{0}/{1}', coalesce(parameters('aioInstanceName'), format('aio-{0}', variables('HASH'))), 'aio')]",
       "extendedLocation": "[variables('extendedLocation')]",
       "properties": {
