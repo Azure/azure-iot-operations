@@ -132,15 +132,6 @@ var TRUST_CONFIG_MAP_KEY = customerManagedTrust
   ? trustConfig.settings.configMapKey
   : 'ca.crt'
 
-// OPC UA connector coordinates. These mirror the `connectors` block of
-// AioExtension/helm/aio/values.yaml, but are inlined rather than read with
-// loadYamlContent() because Deployment/ is published standalone to the public
-// Azure/azure-iot-operations GitHub release (which contains no AioExtension/), and
-// because PR validation restores only Deployment/ from the PR branch, so a
-// cross-directory load would read another branch's values.yaml. They are kept in
-// sync by .pipelines/scripts/extension/create-pull-request.sh; a PR that bumps the
-// connectors block in values.yaml must update these literals too.
-// All four are overridable per-deployment via advancedConfig.
 var OPCUA_CONNECTOR_VERSION = advancedConfig.?connectors.?version ?? VERSIONS.connectors
 var CONNECTORS_CHART_REGISTRY = advancedConfig.?connectors.?registry ?? 'mcr.microsoft.com'
 var CONNECTORS_CHART_REPOSITORY = advancedConfig.?connectors.?repository ?? 'azureiotoperations/aio-connectors/helmchart/microsoft-aio-connectors'
@@ -258,7 +249,6 @@ resource aioInstance 'Microsoft.IoTOperations/instances@2026-12-01-preview' = {
   location: clusterLocation
   extendedLocation: extendedLocation
   identity: utils.buildIdentity([userAssignedIdentity])
-  // sku stays null unless set; the generic envelope type flags that as BCP321
   #disable-next-line BCP321
   sku: sku != null ? { name: sku! } : null
   properties: {
@@ -407,22 +397,8 @@ resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEnd
 /*                          Connector Templates.                             */
 /*****************************************************************************/
 
-// The OPC UA connector is supervisor-managed: the AIO extension maps this template
-// to a ConnectorTemplate CR labelled 'aio-opc-supervisor', and the OPC UA supervisor
-// (deployed by the connectors extension) creates the actual connector pods on demand.
-// Per the connector metadata (AzureIoTOperationsOPCUAConnector), the connector image is
-// the supervisor image, not the opcua-connector image.
-//
-// The name MUST start with 'azureiotoperationsconnectorforopcua-' so the OPC UA
-// supervisor adopts this template. The supervisor only reconciles ConnectorTemplate CRs
-// whose name matches that prefix (V1ConnectorTemplate.DefaultNamePrefix in the OPC UA
-// connector repo); otherwise it never creates the child Connector for this template.
-// A per-instance suffix mirrors the supervisor's generated name (e.g. '-e5c0').
 var opcUaConnectorTemplateName = 'azureiotoperationsconnectorforopcua-${substring(uniqueString(aioInstance.id), 0, 4)}'
 
-// Deployed regardless of the OPC UA feature mode. The AIO meta operator, not the supervisor,
-// reports the ARM operation as Succeeded, so the template can exist while OPC UA is disabled
-// and the supervisor picks it up once OPC UA is enabled through an instance update.
 resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnectorTemplates@2026-12-01-preview' = {
   parent: aioInstance
   name: opcUaConnectorTemplateName
@@ -466,10 +442,6 @@ resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnector
 /*                          Edge Registry Resources.                         */
 /*****************************************************************************/
 
-// The singleton Edge Registry resource lives as long as the Instance. It has no
-// settings: the AIO operator writes the Edge Registry service health to its
-// status from the service's health report (ADR 0032). The type is added in
-// 2026-12-01-preview, the only API version the extension maps it for.
 resource edgeRegistry 'Microsoft.IoTOperations/instances/edgeRegistries@2026-12-01-preview' = if (enableEdgeRegistry) {
   parent: aioInstance
   name: 'default'

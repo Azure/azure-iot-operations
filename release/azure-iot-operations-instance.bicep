@@ -107,10 +107,6 @@ var FAIRFAX_AIO_CONFIGURATION_SETTINGS = {
   'schemaRegistry.values.armSchemaRegistry.baseUrl': 'https://management.usgovcloudapi.net'
   'schemaRegistry.values.armSchemaRegistry.audience': 'https://management.core.usgovcloudapi.net/'
 
-  // The umbrella chart copies its top-level Azure configuration into every
-  // component chart. Setting this under dataFlows.values is ineffective because
-  // that nested Azure map is overwritten during the copy, leaving the dataflow
-  // webhook in Public cloud mode.
   'Azure.Cluster.Cloud': 'AZUREUSGOVERNMENTCLOUD'
 }
 
@@ -138,13 +134,6 @@ var TRUST_CONFIG_MAP_KEY = customerManagedTrust
   ? trustConfig.settings.configMapKey
   : 'ca.crt'
 
-// OPC UA connector coordinates. These mirror the `connectors` block of
-// AioExtension/helm/aio/values.yaml, but are inlined rather than read with
-// loadYamlContent() because Deployment/ is published standalone to the public
-// Azure/azure-iot-operations GitHub release and that drop contains no AioExtension/
-// (see PR 16958181). They are kept in sync automatically by
-// .pipelines/scripts/extension/create-pull-request.sh.
-// All four are overridable per-deployment via advancedConfig.
 var OPCUA_CONNECTOR_VERSION = advancedConfig.?connectors.?version ?? VERSIONS.connectors
 var CONNECTORS_CHART_REGISTRY = advancedConfig.?connectors.?registry ?? 'mcr.microsoft.com'
 var CONNECTORS_CHART_REPOSITORY = advancedConfig.?connectors.?repository ?? 'azureiotoperations/aio-connectors/helmchart/microsoft-aio-connectors'
@@ -192,16 +181,6 @@ var defaultAioConfigurationSettings = {
   'connectors.values.securityPki.applicationUri': 'urn:microsoft.com:aio:opc:ua:broker:${AIO_EXTENSION_SUFFIX}'
   'connectors.values.securityPki.subjectName': 'CN=aio-opc-opcuabroker-${AIO_EXTENSION_SUFFIX}'
   'connectors.values.gdsManager.enabled': 'false'
-  // This release ships the schema registry, not the edge registry, so keep the connector's
-  // EdgeRegistryPreview flag off. The supervisor injects
-  // "aioconnectors_FeatureManagement__EdgeRegistryPreview=true" whenever preview features are
-  // enabled, because it turns every FeatureManagement flag on as a group. Both prefixes are set
-  // on purpose: the connector's configuration builder reads them in an order that differs between
-  // branches (1.5.x reads "opcuabroker_" last, main reads "aioconnectors_" last after PR 17245914),
-  // so pinning only one prefix silently stops working when that order flips. The supervisor appends
-  // these entries after its own feature flags, so the duplicate "aioconnectors_" name resolves to
-  // this value. Mirrors the connectors block of AioExtension/helm/aio/values.yaml, which only
-  // reaches a cluster once an extension built from it is pinned above.
   'connectors.values.opcUaConnector.environment[0].name': 'opcuabroker_FeatureManagement__EdgeRegistryPreview'
   'connectors.values.opcUaConnector.environment[0].value': 'false'
   'connectors.values.opcUaConnector.environment[1].name': 'aioconnectors_FeatureManagement__EdgeRegistryPreview'
@@ -277,7 +256,6 @@ resource aioInstance 'Microsoft.IoTOperations/instances@2026-10-01' = {
   location: clusterLocation
   extendedLocation: extendedLocation
   identity: utils.buildIdentity([userAssignedIdentity])
-  // sku stays null unless set; the generic envelope type flags that as BCP321
   #disable-next-line BCP321
   sku: sku != null ? { name: sku! } : null
   properties: {
@@ -422,18 +400,6 @@ resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEnd
 /*                          Connector Templates.                             */
 /*****************************************************************************/
 
-// The OPC UA connector is supervisor-managed: the AIO extension maps this template
-// to a ConnectorTemplate CR labelled 'aio-opc-supervisor', and the OPC UA supervisor
-// (deployed by the connectors extension) creates the actual connector pods on demand.
-// Per the connector metadata (AzureIoTOperationsOPCUAConnector), the connector image is
-// the supervisor image, not the opcua-connector image.
-//
-// The name MUST start with 'azureiotoperationsconnectorforopcua-' so the OPC UA
-// supervisor adopts this template. The supervisor only reconciles ConnectorTemplate CRs
-// whose name matches that prefix (V1ConnectorTemplate.DefaultNamePrefix in the OPC UA
-// connector repo); otherwise it never writes back status.provisioningStatus=Succeeded
-// and the ARM akriConnectorTemplates operation hangs until the deployment times out.
-// A per-instance suffix mirrors the supervisor's generated name (e.g. '-e5c0').
 var opcUaConnectorTemplateName = 'azureiotoperationsconnectorforopcua-${substring(uniqueString(aioInstance.id), 0, 4)}'
 
 resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnectorTemplates@2026-10-01' = {

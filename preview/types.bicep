@@ -22,11 +22,8 @@ type AdvancedConfig = {
   }?
   connectors: {
     version: string?
-    // Helm chart registry (connectors.image.registry).
     registry: string?
-    // Helm chart repository (connectors.image.repository).
     repository: string?
-    // Connector container image registry (connectors.values.image.registry).
     imageRegistry: string?
   }?
   secretSyncController: {
@@ -45,7 +42,6 @@ type AdvancedConfig = {
   edgeStorageAccelerator: {
     version: string?
     train: string?
-    // The Kubernetes storage class used when storing Schemas
     diskStorageClass: string?
     faultToleranceEnabled: bool?
     diskMountPoint: string?

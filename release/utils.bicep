@@ -1,5 +1,5 @@
 /**********************************************************************************************
-* This file provides utility functions, variables and internal types for building AIO 
+* This file provides utility functions, variables and internal types for building AIO
 * resources and deployments.
 ***********************************************************************************************/
 import * as types from './types.bicep'
@@ -39,4 +39,3 @@ func buildIdentity(identities (string?)[]?) Identity => empty(identities) || len
   type: 'UserAssigned'
   userAssignedIdentities: toObject(filter(identities!, identity => !empty(identity)), identity => identity!, identity => {})
 }
-
