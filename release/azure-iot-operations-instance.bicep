@@ -25,6 +25,7 @@ param clusterNamespace string = 'azure-iot-operations'
   'eastus2euap'
   'germanywestcentral'
   'southcentralus'
+  'usgovvirginia'
 ])
 @description('Location of the existing arc-enabled cluster where AIO will be deployed.')
 param clusterLocation string = any(resourceGroup().location)
@@ -86,17 +87,35 @@ param advancedConfig types.AdvancedConfig = {}
 /*****************************************************************************/
 
 var VERSIONS = {
-  iotOperations: '1.5.45'
-  connectors: '1.5.22'
+  iotOperations: '1.5.87'
+  connectors: '1.5.104'
 }
 
 var TRAINS = {
   iotOperations: 'stable'
 }
 
+var FAIRFAX_VERSIONS = {
+  iotOperations: '1.5.87'
+}
+
+var FAIRFAX_TRAINS = {
+  iotOperations: 'stable'
+}
+
+var FAIRFAX_AIO_CONFIGURATION_SETTINGS = {
+  'schemaRegistry.values.armSchemaRegistry.baseUrl': 'https://management.usgovcloudapi.net'
+  'schemaRegistry.values.armSchemaRegistry.audience': 'https://management.core.usgovcloudapi.net/'
+
+  'Azure.Cluster.Cloud': 'AZUREUSGOVERNMENTCLOUD'
+}
+
 /********************************************************************************/
 /*                                Variables                                     */
 /********************************************************************************/
+var IS_FAIRFAX = environment().name == 'AzureUSGovernment'
+var DEFAULT_VERSIONS = IS_FAIRFAX ? FAIRFAX_VERSIONS : VERSIONS
+var DEFAULT_TRAINS = IS_FAIRFAX ? FAIRFAX_TRAINS : TRAINS
 var HASH = advancedConfig.?resourceSuffix ?? take(uniqueString(resourceGroup().id, clusterName, clusterNamespace), 5)
 var AIO_EXTENSION_SUFFIX = take(uniqueString(cluster.id), 5)
 var CUSTOM_LOCATION_NAMESPACE = clusterNamespace
@@ -115,8 +134,6 @@ var TRUST_CONFIG_MAP_KEY = customerManagedTrust
   ? trustConfig.settings.configMapKey
   : 'ca.crt'
 
-// OPC UA connector coordinates. These match the connectors chart shipped with this
-// release. All four are overridable per-deployment via advancedConfig.
 var OPCUA_CONNECTOR_VERSION = advancedConfig.?connectors.?version ?? VERSIONS.connectors
 var CONNECTORS_CHART_REGISTRY = advancedConfig.?connectors.?registry ?? 'mcr.microsoft.com'
 var CONNECTORS_CHART_REPOSITORY = advancedConfig.?connectors.?repository ?? 'azureiotoperations/aio-connectors/helmchart/microsoft-aio-connectors'
@@ -163,14 +180,7 @@ var defaultAioConfigurationSettings = {
   'connectors.values.mqttBroker.serviceAccountTokenAudience': MQTT_SETTINGS.serviceAccountAudience
   'connectors.values.securityPki.applicationUri': 'urn:microsoft.com:aio:opc:ua:broker:${AIO_EXTENSION_SUFFIX}'
   'connectors.values.securityPki.subjectName': 'CN=aio-opc-opcuabroker-${AIO_EXTENSION_SUFFIX}'
-  // This release ships the schema registry, not the edge registry, so keep the connector's
-  // EdgeRegistryPreview flag off. The supervisor injects
-  // "aioconnectors_FeatureManagement__EdgeRegistryPreview=true" whenever preview features are
-  // enabled, because it turns every FeatureManagement flag on as a group. Both prefixes are set
-  // on purpose: the connector's configuration builder reads them in an order that differs between
-  // connector versions, so pinning only one prefix silently stops working when that order flips.
-  // The supervisor appends these entries after its own feature flags, so the duplicate
-  // "aioconnectors_" name resolves to this value.
+  'connectors.values.gdsManager.enabled': 'false'
   'connectors.values.opcUaConnector.environment[0].name': 'opcuabroker_FeatureManagement__EdgeRegistryPreview'
   'connectors.values.opcUaConnector.environment[0].value': 'false'
   'connectors.values.opcUaConnector.environment[1].name': 'aioconnectors_FeatureManagement__EdgeRegistryPreview'
@@ -205,12 +215,13 @@ resource aioExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-01' 
   }
   properties: {
     extensionType: 'microsoft.iotoperations'
-    version: advancedConfig.?aio.?version ?? VERSIONS.iotOperations
-    releaseTrain: advancedConfig.?aio.?train ?? TRAINS.iotOperations
+    version: advancedConfig.?aio.?version ?? DEFAULT_VERSIONS.iotOperations
+    releaseTrain: advancedConfig.?aio.?train ?? DEFAULT_TRAINS.iotOperations
     autoUpgradeMinorVersion: false
     scope: AIO_EXTENSION_SCOPE
     configurationSettings: union(
       defaultAioConfigurationSettings,
+      IS_FAIRFAX ? FAIRFAX_AIO_CONFIGURATION_SETTINGS : {},
       advancedConfig.?aio.?configurationSettingsOverride ?? {}
     )
   }
@@ -245,7 +256,6 @@ resource aioInstance 'Microsoft.IoTOperations/instances@2026-10-01' = {
   location: clusterLocation
   extendedLocation: extendedLocation
   identity: utils.buildIdentity([userAssignedIdentity])
-  // sku stays null unless set; the generic envelope type flags that as BCP321
   #disable-next-line BCP321
   sku: sku != null ? { name: sku! } : null
   properties: {
@@ -390,18 +400,6 @@ resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEnd
 /*                          Connector Templates.                             */
 /*****************************************************************************/
 
-// The OPC UA connector is supervisor-managed: the AIO extension maps this template
-// to a ConnectorTemplate CR labelled 'aio-opc-supervisor', and the OPC UA supervisor
-// (deployed by the connectors extension) creates the actual connector pods on demand.
-// Per the connector metadata (AzureIoTOperationsOPCUAConnector), the connector image is
-// the supervisor image, not the opcua-connector image.
-//
-// The name MUST start with 'azureiotoperationsconnectorforopcua-' so the OPC UA
-// supervisor adopts this template. The supervisor only reconciles ConnectorTemplate CRs
-// whose name matches that prefix (V1ConnectorTemplate.DefaultNamePrefix in the OPC UA
-// connector repo); otherwise it never writes back status.provisioningStatus=Succeeded
-// and the ARM akriConnectorTemplates operation hangs until the deployment times out.
-// A per-instance suffix mirrors the supervisor's generated name (e.g. '-e5c0').
 var opcUaConnectorTemplateName = 'azureiotoperationsconnectorforopcua-${substring(uniqueString(aioInstance.id), 0, 4)}'
 
 resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnectorTemplates@2026-10-01' = {

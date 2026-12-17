@@ -1,5 +1,5 @@
 /**********************************************************************************************
-* This file provides utility functions, variables and internal types for building AIO 
+* This file provides utility functions, variables and internal types for building AIO
 * resources and deployments.
 ***********************************************************************************************/
 import * as types from './types.bicep'
@@ -39,10 +39,10 @@ type UserAssignedIdentity = {
 @description('''
 Builds a UserAssigned identity object for the given array of identities.
 If the list is empty, it will return {type: 'None'}
-e.g
+e.g.
 ```bicep
-var identites = ['/subscriptions/.../id1', '/subscriptions/.../id2']
-output userIdentities object = buildUserIdentities(identites)
+var identities = ['/subscriptions/.../id1', '/subscriptions/.../id2']
+output userIdentities object = buildIdentity(identities)
 // The output will be:
 // {
 //   "type": "UserAssigned",
@@ -51,7 +51,7 @@ output userIdentities object = buildUserIdentities(identites)
 //     "/subscriptions/.../id2": {}
 //   }
 // }
-}
+```
 ''')
 func buildIdentity(identities (string?)[]?) Identity => empty(identities) || length(filter(identities!, id => !empty(id))) == 0 ? {
   type: 'None'
@@ -61,10 +61,10 @@ func buildIdentity(identities (string?)[]?) Identity => empty(identities) || len
 }
 
 @export()
-@description('Returns the default Role-based MCP authorization policy rules (aio-mcp-policy-v1).')
+@description('Returns the default Role-based MCP authorization policy rules (aio-mcp-policy-v1). Shared by the instance deployment (azure-iot-operations-instance.bicep) and the MCP E2E test fixture (aio-mcp.bicep) so both stay in sync.')
 func mcpDefaultPolicies() object[] => [
   {
-    action: 'ToolCall'
+    action: 'tool-call'
     principal: {
       principalType: 'Role'
       role: 'Reader'
@@ -92,6 +92,7 @@ func mcpDefaultPolicies() object[] => [
       'list_brokers'
       'get_broker'
       'broker_details'
+      'broker_metadata'
       'list_dataflows'
       'get_dataflow'
       'dataflow_details'
@@ -101,7 +102,7 @@ func mcpDefaultPolicies() object[] => [
     ]
   }
   {
-    action: 'ToolCall'
+    action: 'tool-call'
     principal: {
       principalType: 'Role'
       role: 'DataReader'
@@ -112,7 +113,7 @@ func mcpDefaultPolicies() object[] => [
     ]
   }
   {
-    action: 'ToolCall'
+    action: 'tool-call'
     principal: {
       principalType: 'Role'
       role: 'Admin'

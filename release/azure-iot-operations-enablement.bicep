@@ -28,11 +28,9 @@ param advancedConfig types.AdvancedConfig = {}
 /*                                Constants                                  */
 /*****************************************************************************/
 
-// Note: Do NOT update the keys of this object. The AIO Portal Wizard depends on the
-// format of this object. Updating keys will break the UI.
 var VERSIONS = {
-  certManager: '1.2.3'
-  secretStore: '1.6.1'
+  certManager: '1.3.0'
+  secretStore: '1.7.1'
 }
 
 var TRAINS = {
@@ -54,7 +52,7 @@ resource cluster 'Microsoft.Kubernetes/connectedClusters@2021-03-01' existing = 
 
 resource certManagerExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-01' = if (trustConfig.source == 'SelfSigned') {
   scope: cluster
-  name: 'cert-manager' // This is the enforced Managed Extension name for Cert Manager. Do not update.
+  name: 'cert-manager'
   identity: {
     type: 'SystemAssigned'
   }
@@ -79,7 +77,7 @@ resource certManagerExtension 'Microsoft.KubernetesConfiguration/extensions@2023
 
 resource secretStoreExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-01' = {
   scope: cluster
-  name: 'azure-secret-store' // This is the enforced Managed Extension name for SSC. Do not update.
+  name: 'azure-secret-store'
   identity: {
     type: 'SystemAssigned'
   }

@@ -52,10 +52,10 @@ param schemaRegistryId string
 @description('Existing Azure Device Registry namespace resource ID to be passed in to the AIO Instance.')
 param adrNamespaceId string?
 
-@description('AIO Instance features. MCP defaults to Preview when omitted, including template redeployments; set mcp.mode to Disabled to opt out.')
+@description('AIO instance features. MCP defaults to Preview; set features.mcp.mode to Disabled to opt out.')
 param features types.Features?
 
-@description('AIO Instance SKU name. Leave unset for the RP default.')
+@description('AIO Instance SKU name. Leave unset to retain the existing SKU or use the RP default for new instances.')
 param sku ('Standard' | 'Essentials')?
 
 /*                              Broker Parameters                            */
@@ -86,6 +86,15 @@ param trustConfig types.TrustConfig = {
 @description('Instance count for the default dataflow profile. The default is 1.')
 param defaultDataflowInstanceCount int = 1
 
+@description('Enable the OPC UA GDS Manager. Disable this for single-node test clusters.')
+param enableGdsManager bool = true
+
+@description('''
+Create the Edge Registry ARM resource (instances/edgeRegistries/default). The AIO operator reports the Edge Registry service health on it.
+The resource type is registered for 2026-12-01-preview. Defaults to false until a health-reporting Edge Registry chart is pinned and validated.
+''')
+param enableEdgeRegistry bool = false
+
 @description('Advanced Configuration for development')
 param advancedConfig types.AdvancedConfig = {}
 
@@ -94,8 +103,8 @@ param advancedConfig types.AdvancedConfig = {}
 /*****************************************************************************/
 
 var VERSIONS = {
-  iotOperations: '1.6.0-preview.60'
-  connectors: '1.5.22'
+  iotOperations: '1.6.0-preview.115'
+  connectors: '1.6.1-preview.4'
 }
 
 var TRAINS = {
@@ -123,8 +132,6 @@ var TRUST_CONFIG_MAP_KEY = customerManagedTrust
   ? trustConfig.settings.configMapKey
   : 'ca.crt'
 
-// OPC UA connector coordinates. These match the connectors chart shipped with this
-// release. All four are overridable per-deployment via advancedConfig.
 var OPCUA_CONNECTOR_VERSION = advancedConfig.?connectors.?version ?? VERSIONS.connectors
 var CONNECTORS_CHART_REGISTRY = advancedConfig.?connectors.?registry ?? 'mcr.microsoft.com'
 var CONNECTORS_CHART_REPOSITORY = advancedConfig.?connectors.?repository ?? 'azureiotoperations/aio-connectors/helmchart/microsoft-aio-connectors'
@@ -171,6 +178,7 @@ var defaultAioConfigurationSettings = {
   'connectors.values.mqttBroker.serviceAccountTokenAudience': MQTT_SETTINGS.serviceAccountAudience
   'connectors.values.securityPki.applicationUri': 'urn:microsoft.com:aio:opc:ua:broker:${AIO_EXTENSION_SUFFIX}'
   'connectors.values.securityPki.subjectName': 'CN=aio-opc-opcuabroker-${AIO_EXTENSION_SUFFIX}'
+  'connectors.values.gdsManager.enabled': enableGdsManager ? 'true' : 'false'
 
   'dataFlows.values.tinyKube.mqttBroker.hostName': MQTT_SETTINGS.brokerListenerHost
   'dataFlows.values.tinyKube.mqttBroker.port': MQTT_SETTINGS.brokerListenerPort
@@ -236,12 +244,11 @@ var extendedLocation = {
 /*     Deployment of Helm Charts and CRs to run on Arc-enabled cluster.      */
 /*****************************************************************************/
 
-resource aioInstance 'Microsoft.IoTOperations/instances@2026-11-01-preview' = {
+resource aioInstance 'Microsoft.IoTOperations/instances@2026-12-01-preview' = {
   name: aioInstanceName ?? 'aio-${HASH}'
   location: clusterLocation
   extendedLocation: extendedLocation
   identity: utils.buildIdentity([userAssignedIdentity])
-  // sku stays null unless set; the generic envelope type flags that as BCP321
   #disable-next-line BCP321
   sku: sku != null ? { name: sku! } : null
   properties: {
@@ -266,7 +273,7 @@ resource aioInstance 'Microsoft.IoTOperations/instances@2026-11-01-preview' = {
 /*                             Broker Resources.                             */
 /*****************************************************************************/
 
-resource broker 'Microsoft.IoTOperations/instances/brokers@2026-11-01-preview' = {
+resource broker 'Microsoft.IoTOperations/instances/brokers@2026-12-01-preview' = {
   parent: aioInstance
   name: 'default'
   extendedLocation: extendedLocation
@@ -291,7 +298,7 @@ resource broker 'Microsoft.IoTOperations/instances/brokers@2026-11-01-preview' =
   }
 }
 
-resource brokerAuthn 'Microsoft.IoTOperations/instances/brokers/authentications@2026-11-01-preview' = {
+resource brokerAuthn 'Microsoft.IoTOperations/instances/brokers/authentications@2026-12-01-preview' = {
   parent: broker
   name: 'default'
   extendedLocation: extendedLocation
@@ -309,7 +316,7 @@ resource brokerAuthn 'Microsoft.IoTOperations/instances/brokers/authentications@
   }
 }
 
-resource brokerListener 'Microsoft.IoTOperations/instances/brokers/listeners@2026-11-01-preview' = {
+resource brokerListener 'Microsoft.IoTOperations/instances/brokers/listeners@2026-12-01-preview' = {
   parent: broker
   name: 'default'
   extendedLocation: extendedLocation
@@ -339,7 +346,7 @@ resource brokerListener 'Microsoft.IoTOperations/instances/brokers/listeners@202
 /*                             Dataflow Resources.                           */
 /*****************************************************************************/
 
-resource dataflowProfile 'Microsoft.IoTOperations/instances/dataflowProfiles@2026-11-01-preview' = {
+resource dataflowProfile 'Microsoft.IoTOperations/instances/dataflowProfiles@2026-12-01-preview' = {
   parent: aioInstance
   name: 'default'
   dependsOn: [
@@ -351,7 +358,7 @@ resource dataflowProfile 'Microsoft.IoTOperations/instances/dataflowProfiles@202
   }
 }
 
-resource dataflowEndpoint 'Microsoft.IoTOperations/instances/dataflowEndpoints@2026-11-01-preview' = {
+resource dataflowEndpoint 'Microsoft.IoTOperations/instances/dataflowEndpoints@2026-12-01-preview' = {
   parent: aioInstance
   name: 'default'
   extendedLocation: extendedLocation
@@ -373,7 +380,7 @@ resource dataflowEndpoint 'Microsoft.IoTOperations/instances/dataflowEndpoints@2
   }
 }
 
-resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEndpoints@2026-11-01-preview' = {
+resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEndpoints@2026-12-01-preview' = {
   parent: aioInstance
   name: 'default'
   extendedLocation: extendedLocation
@@ -390,23 +397,9 @@ resource artifactRegistryEndpoint 'Microsoft.IoTOperations/instances/registryEnd
 /*                          Connector Templates.                             */
 /*****************************************************************************/
 
-// The OPC UA connector is supervisor-managed: the AIO extension maps this template
-// to a ConnectorTemplate CR labelled 'aio-opc-supervisor', and the OPC UA supervisor
-// (deployed by the connectors extension) creates the actual connector pods on demand.
-// Per the connector metadata (AzureIoTOperationsOPCUAConnector), the connector image is
-// the supervisor image, not the opcua-connector image.
-//
-// The name MUST start with 'azureiotoperationsconnectorforopcua-' so the OPC UA
-// supervisor adopts this template. The supervisor only reconciles ConnectorTemplate CRs
-// whose name matches that prefix (V1ConnectorTemplate.DefaultNamePrefix in the OPC UA
-// connector repo); otherwise it never creates the child Connector for this template.
-// A per-instance suffix mirrors the supervisor's generated name (e.g. '-e5c0').
 var opcUaConnectorTemplateName = 'azureiotoperationsconnectorforopcua-${substring(uniqueString(aioInstance.id), 0, 4)}'
 
-// Deployed regardless of the OPC UA feature mode. The AIO meta operator, not the supervisor,
-// reports the ARM operation as Succeeded, so the template can exist while OPC UA is disabled
-// and the supervisor picks it up once OPC UA is enabled through an instance update.
-resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnectorTemplates@2026-11-01-preview' = {
+resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnectorTemplates@2026-12-01-preview' = {
   parent: aioInstance
   name: opcUaConnectorTemplateName
   extendedLocation: extendedLocation
@@ -446,10 +439,21 @@ resource opcUaConnectorTemplate 'Microsoft.IoTOperations/instances/akriConnector
 }
 
 /*****************************************************************************/
+/*                          Edge Registry Resources.                         */
+/*****************************************************************************/
+
+resource edgeRegistry 'Microsoft.IoTOperations/instances/edgeRegistries@2026-12-01-preview' = if (enableEdgeRegistry) {
+  parent: aioInstance
+  name: 'default'
+  extendedLocation: extendedLocation
+  properties: {}
+}
+
+/*****************************************************************************/
 /*                             MCP Resources.                                */
 /*****************************************************************************/
 
-resource mcpDefaultPolicy 'Microsoft.IoTOperations/instances/mcpAuthorizationPolicies@2026-11-01-preview' = {
+resource mcpDefaultPolicy 'Microsoft.IoTOperations/instances/mcpAuthorizationPolicies@2026-12-01-preview' = {
   parent: aioInstance
   name: 'aio-mcp-policy-v1'
   extendedLocation: extendedLocation
@@ -458,7 +462,7 @@ resource mcpDefaultPolicy 'Microsoft.IoTOperations/instances/mcpAuthorizationPol
   }
 }
 
-resource mcpAioConnection 'Microsoft.IoTOperations/instances/mcpServerConnections@2026-11-01-preview' = {
+resource mcpAioConnection 'Microsoft.IoTOperations/instances/mcpServerConnections@2026-12-01-preview' = {
   parent: aioInstance
   name: 'aio'
   extendedLocation: extendedLocation

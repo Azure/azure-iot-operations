@@ -1,0 +1,931 @@
+{
+  "images": [
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/cluster-identity",
+      "tag": "1.39.6",
+      "digest": "sha256:435fd9b200b505c99d6c65984cbe7f52123aa5d078c27370154f46d3a0845c72",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/cluster-metadata-operator",
+      "tag": "1.39.6",
+      "digest": "sha256:5ab1cc8eea075f3029e3c6cbc97d87c1d4637928ed6b626899cdbe5737fd14a9",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/clusterconnect-agent",
+      "tag": "1.39.6",
+      "digest": "sha256:174c49a28a6ccd039c0abd5b0b0f36af81bb05a02a30729c249ab9c0dfa0aea4",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/clusterconnectservice-operator",
+      "tag": "1.39.6",
+      "digest": "sha256:50af36287ebf3fdfe3e3a4f6db678c03a21284d028a2bd873156cdd1b233dc2e",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/clusterdiagnosticchecks",
+      "tag": "1.39.3",
+      "digest": "sha256:a2074c7fe8cf8f4fc2bf2de87a26c1c4142ddb482f7cf7d6793f8fa0082c8856",
+      "namespace": "",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/config-agent",
+      "tag": "1.39.6",
+      "digest": "sha256:ead3673cb47723db132a5747243fc7e4031d0b3ebeb1cb08c59ab5a5411233cc",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/extension-events-collector",
+      "tag": "1.39.6",
+      "digest": "sha256:3581052dd1cdf10c620728d281d4cca780f2f5fe854ea53d1a6eef3e95a0ef44",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/extensionoperator",
+      "tag": "1.39.6",
+      "digest": "sha256:6ac7044a678f6be96ccdd374df402f114a6d8c30c357c21fcfbc3896cb64e20d",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/fluent-bit-collector",
+      "tag": "1.39.6",
+      "digest": "sha256:a09f202a9bceac5057cb19fb4e316111a24f84c3f4ca601939197e9bf774fd36",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/fluent-bit-metrics",
+      "tag": "1.39.6",
+      "digest": "sha256:f7021d501428b40aeaf0d80a10fb1b506d5c5b5b7aa2d2cb4139e954bca48227",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/fluent-bit",
+      "tag": "1.39.6",
+      "digest": "sha256:6cf44a607c9e1e79d806785a84a482a8c048c90eb2deb2e35118a96dcb37f6f1",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/healthstatecontroller",
+      "tag": "1.39.6",
+      "digest": "sha256:67eb52583d86da8ea68b21a9a6b1b8870f444e46774ac1c32a4243126c486e0b",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/kube-aad-proxy",
+      "tag": "1.39.6",
+      "digest": "sha256:f79a83d5c87f9fe56745be144d10c2096155d877252e17d3a6dba8d8e8a9e4bf",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/msi-adapter",
+      "tag": "1.39.3",
+      "digest": "sha256:ed559f67f6a46f65ce121ebb79abe6690561b51e6673a635b48d8dd466a75ac8",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/msi-adapter",
+      "tag": "1.39.6",
+      "digest": "sha256:05f2380effea960afcec314b0d2a18789e4da4abfda175ba94cdae199bf879ad",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurearck8s/resource-sync",
+      "tag": "1.39.6",
+      "digest": "sha256:2ee9069475601802d475178c142c7eb9554806563aedbf00e402dd6abf1fe81d",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-billing",
+      "tag": "1.5.87",
+      "digest": "sha256:7eb97a04a632db98e587a0bfa58c168885f5b08b9cfa7d99df2bb32cd3a03572",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-connectors/environment-validator",
+      "tag": "1.5.104",
+      "digest": "sha256:e429d321dadaa387ab3c8562d9372f5783caf8131697e8769dad13a612bfaf24",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-connectors/opcua-commander",
+      "tag": "1.5.104",
+      "digest": "sha256:63133d87526c5f94f1c577b9ed48a20d7a583378afb940d6af777c05b79b6c44",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-connectors/opcua-connector",
+      "tag": "1.5.104",
+      "digest": "sha256:39f2ad9e608f35c0c98b0eea34e8567f0e9c8c619dc1975a97554a68ded18a5d",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-connectors/opcua-gds-manager",
+      "tag": "1.5.104",
+      "digest": "sha256:e29cea034b013fd3023b1314e4550c7104a9096394d5d831508ffa63ff425d90",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-connectors/supervisor",
+      "tag": "1.5.104",
+      "digest": "sha256:84c12b01b4e8d2ec33490ef2c2a9f08a1e0c0701f29bc166f176b080fc97e249",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-observability-operator-hooks",
+      "tag": "0.2.57",
+      "digest": "sha256:0bf69516b12b6e910de008843b600e584a4a4a2e7f48e175fd2d4e4e42c3ace0",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-observability-operator",
+      "tag": "0.2.57",
+      "digest": "sha256:950696c63d17134e8a9b330c01aafd9fa7f6e2a6e03305475ec877d719dff230",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-operator-hooks",
+      "tag": "1.5.87",
+      "digest": "sha256:736c9f71f9e85990f8fb9d40a9cadd73257fc97e23d3b925b0aa88d7ee0a6842",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/aio-operator",
+      "tag": "1.5.87",
+      "digest": "sha256:79d058f76b34c6baba50d8b48070d6140a276618693d7bee10c56299c7fa930f",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/media",
+      "tag": "1.6.9",
+      "digest": "sha256:e9fdba8bf831088d51891b428960b64fa8a528a7201cb4a62825d1376d505218",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/mqtt",
+      "tag": "4.0.6",
+      "digest": "sha256:08a1d099d97e6487b80bade6f9813f342c21a4bbaffe5877e180be3f72016f97",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/onvif",
+      "tag": "1.6.9",
+      "digest": "sha256:f88a60c42c1370e0a8898966ac3dfee7fe4b0803b1280cbce6999d0cfdc10ab9",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/rest",
+      "tag": "1.4.4",
+      "digest": "sha256:022d1a561851f273c31d7c7206316c03dfaf29a44b5243bb0ef1bf8ceeab131b",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/sqlserver",
+      "tag": "1.0.5",
+      "digest": "sha256:f21e0cd152307244c04bd30b40c7b4a5b77446debc424fc2413f3afceb9d38a7",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri-connectors/sse",
+      "tag": "1.3.7",
+      "digest": "sha256:28ad88c93b1d120391298928b81211fe05fecc48b50c31d1db1649ad2f1c78ff",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri/adr-service",
+      "tag": "1.3.3",
+      "digest": "sha256:9a1f5b282c9b733b4463f4e2d195d5e58a57a9e1943a300f720f3a75b30a8d4c",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/akri/operator",
+      "tag": "1.3.3",
+      "digest": "sha256:0f4142b5772af8024f30c67fc6298bbedfa4ab57d3b02811d6f02d22446d963c",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/common-operator",
+      "tag": "1.6.5",
+      "digest": "sha256:b4b2d9d3e4c573cce6fb5438d7385dc1147f13cf6e917bb239c747b1e5c1a1af",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/dataflow-operator",
+      "tag": "1.6.9",
+      "digest": "sha256:1199e21e59d1b2f7e3412837742a546928e5bd3c19240d67186a4f5e45fef6ea",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/dataflow",
+      "tag": "1.6.9",
+      "digest": "sha256:cba9751c225728b7cb325377f3ec7130022149e786cffe53f6fad41904245d9f",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/diagnostics-probe",
+      "tag": "1.6.5",
+      "digest": "sha256:43da67df61ebfb036054095faa5bc42bed02858b7516efab1c7c7c0e87d4e173",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/dmqtt-authentication",
+      "tag": "1.6.5",
+      "digest": "sha256:9c0421adbab01d410901fa9c43e97cadf093a3f66a0aa6791fa58efa5c5e872a",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/dmqtt-operator",
+      "tag": "1.6.5",
+      "digest": "sha256:b014e49416ab7baf1cfe91422f96aeb11485c1b02c0d429e07f823ba19303ff7",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/dmqtt-pod",
+      "tag": "1.6.5",
+      "digest": "sha256:e2b606d118ecff56c036dba33cb9c733dd89b8eb0f9d59d80371aadaabfec34a",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/meso-image",
+      "tag": "0.2.57",
+      "digest": "sha256:23ba8c1baad2decd8eea951543b4df531f46b9c0dbd39445b735b8fe657cbed6",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/schema-registry/controller",
+      "tag": "1.3.27",
+      "digest": "sha256:18a8940475f8cdd119c77f8320fed0774ce17b937a561f3195c9db9957117458",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azureiotoperations/wasmgraph-controller",
+      "tag": "1.6.9",
+      "digest": "sha256:86106134bd8e98541ae0b966ee661572cbf2771bf9317aa126218ad8c3fd28be",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurek8sbilling/billing-operator-webhook",
+      "tag": "1.9.81",
+      "digest": "sha256:5acd83e61c5fe9cbe297eb87fad324f6f0d2e5682648b4c9e2964d8bc045b39a",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurek8sbilling/billing-operator",
+      "tag": "1.9.81",
+      "digest": "sha256:f61f7e702d6f2b6cde0c516957141ec98f58af6a027f2ea6324f3c8ef5f69585",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azurek8sbilling/fluent-bit-collector",
+      "tag": "1.9.81",
+      "digest": "sha256:9f016071787218a5c57b244a4dd6a9f72e12eca381d99aeb5b99678ffd06d97b",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azuremonitor/diagnostics-operator",
+      "tag": "0.169.4",
+      "digest": "sha256:f03cbafd82ca01a68198862da60f5e02050eb719ad34ef2b88e8be2302483bc5",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azuremonitor/opentelemetry-collector-internal",
+      "tag": "0.164.0",
+      "digest": "sha256:11749d734c200124cbe4b866ae2b081df0fee45fc12f7561917556c39282f85f",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/azuremonitor/pipeline",
+      "tag": "0.101.0",
+      "digest": "sha256:eb28052b0c0d5342b5b8fce40414acff1c12673bb2978ac9ce1853fdc8649d3a",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/geneva/amacoreagentaot",
+      "tag": "3.0.122",
+      "digest": "sha256:36ffe5559ade08f148cfb92723c086997728e4350c179472df0ba7b30f49c211",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/geneva/distroless/mdm",
+      "tag": "2.202610200841.0-20261023-2",
+      "digest": "sha256:613030e394aa35dee2c96bc9c241c9649d2346bd409bb4537d9b73d14f4ef17f",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/geneva/distroless/mdm",
+      "tag": "recommended",
+      "digest": "sha256:613030e394aa35dee2c96bc9c241c9649d2346bd409bb4537d9b73d14f4ef17f",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/microsoft.certmanagement/zdtrcontroller",
+      "tag": "0.1.21",
+      "digest": "sha256:064288260b389eb9014f5140fc65f5656fb8c1169f10e23bfc5260a4754b5510",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/microsoft.secretsynccontroller/secretsynccontroller",
+      "tag": "1.7.1",
+      "digest": "sha256:de1abbd2fd1a93295c2e9ad0a961f6432a5c4593f9db0cf3731dd96058954c92",
+      "namespace": "azure-secret-store",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/azure/secrets-store/provider-azure",
+      "tag": "v1.8.2-17",
+      "digest": "sha256:934436fbd45578f0fbf5cd2e80bbd6d36acf82fa44f16d77be135f0ae8e54fdf",
+      "namespace": "azure-secret-store",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/azure/workload-identity/webhook",
+      "tag": "v1.6.1-10",
+      "digest": "sha256:9eec1eac7b1208534cc4607dc50a9289cdfbc82c4eca8381160d768736918644",
+      "namespace": "arc-workload-identity",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/acmesolver",
+      "tag": "v1.21.3-2",
+      "digest": "sha256:d0961f50f04b97e30cd8d1e11af44b3e844a7aa23732b21ffd2f93f303924ba2",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/cainjector",
+      "tag": "v1.21.3-3",
+      "digest": "sha256:c39ee08e97bd28c9c11f8bf4d06eecbd3b1535153e6ec8fc61f600764b3ed51c",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/controller",
+      "tag": "v1.21.3-3",
+      "digest": "sha256:7227fe7b95883b580a352f170d30694b48545524bff5c751772f8f9321cf8d0f",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/startupapicheck",
+      "tag": "v1.21.3-3",
+      "digest": "sha256:941c56876b28b4cfb8ac31e643b27f85f5e7f18f94b7d7d88ca92033a1fbb8d9",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/trust-manager",
+      "tag": "v0.20.3-21",
+      "digest": "sha256:6d6c7de6284b2ed58eb8ddb4ce579c67c39a58e77c34d2467601afa01a8470c9",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/trust-pkg",
+      "tag": "v2023.03.11-17",
+      "digest": "sha256:07f2567c1faf6d555e57c40d3fe0a605ec7bd4af30fa10e72f4d1d4c66a6d8ed",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/cert-manager/webhook",
+      "tag": "v1.21.3-3",
+      "digest": "sha256:6859f584a17011ab62867f1f633808449c308e62179ddeba107a605f11c50c89",
+      "namespace": "cert-manager",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kube-rbac-proxy",
+      "tag": "v0.21.2",
+      "digest": "sha256:a5b55a9713fa00094f171ddbf4cc3557048df66b7d5fdaf9283c60f789fdbd41",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kube-state-metrics",
+      "tag": "v2.16.0",
+      "digest": "sha256:7f09cef9ca66b5c0e85da94342bfd49875f20753bfac6a390355017ff6e656ff",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kubectl",
+      "tag": "v1.33.3-2",
+      "digest": "sha256:9816a7730f47a6394cf8cea31f401f939af40511c2322d7186f31273f9b5cceb",
+      "namespace": "azure-arc",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kubectl",
+      "tag": "v1.33.4",
+      "digest": "sha256:d0c52aa74632087beb9e64cf356ad9bf95c5a244c578570e0a94a48c8a03d5ab",
+      "namespace": "azure-arc-release",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kubectl",
+      "tag": "v1.35.0",
+      "digest": "sha256:75e113075cc66e1638c09126fed9fec95250df97f1fe1b11e3e77d265b49bcd0",
+      "namespace": "azure-iot-operations",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kubectl",
+      "tag": "v1.35.1",
+      "digest": "sha256:26b6f1d9f5add9e83f72e078c9b1d0de161f4c6f8c33b74ab80cde2aa060a10b",
+      "namespace": "azure-extensions-usage-system",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    },
+    {
+      "repo": "mcr.microsoft.com/oss/v2/kubernetes/kubectl",
+      "tag": "v1.37.2-3",
+      "digest": "sha256:21d954885d8ef24f1832760ae1b3b184c78d8c615245a8826013a6033e455ea6",
+      "namespace": "azure-secret-store",
+      "multiArch": true,
+      "architectures": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    }
+  ],
+  "helmCharts": [
+    {
+      "release": "wiextension",
+      "chartName": "azure-arc-k8s-workloadidentity",
+      "chartVersion": "1.0.13",
+      "appVersion": "1.0.13",
+      "namespace": "arc-workload-identity",
+      "ociRef": null,
+      "digest": null
+    },
+    {
+      "release": "microsoft.extensiondiagnostics-v0",
+      "chartName": "diagnostics-operator",
+      "chartVersion": "0.169.4-26307.1",
+      "appVersion": "0.169.4",
+      "namespace": "azure-arc",
+      "ociRef": null,
+      "digest": null
+    },
+    {
+      "release": "azure-arc",
+      "chartName": "azure-arc-k8sagents",
+      "chartVersion": "1.39.6",
+      "appVersion": "1.0",
+      "namespace": "azure-arc-release",
+      "ociRef": null,
+      "digest": null
+    },
+    {
+      "release": "systemextension.microsoft.extensionsusage",
+      "chartName": "azure-k8s-billing",
+      "chartVersion": "1.9.81",
+      "appVersion": "1.9.81",
+      "namespace": "azure-extensions-usage-system",
+      "ociRef": null,
+      "digest": null
+    },
+    {
+      "release": "aio-196807347-adr",
+      "chartName": "assets-arc-extension",
+      "chartVersion": "1.2.8",
+      "appVersion": "1.2.8",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/adr/assets-arc-extension:1.2.8",
+      "digest": "sha256:7abf3db14240c7181ab6c3e912ffb0f7dbb4d078aa91df3a91a44efc5555b250"
+    },
+    {
+      "release": "aio-196807347-akri",
+      "chartName": "microsoft-managed-akri",
+      "chartVersion": "1.3.3",
+      "appVersion": "1.3.3",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/microsoft-managed-akri:1.3.3",
+      "digest": "sha256:f9a4bca88bbe8c4c252619a33f7364e5293bdc1b5d67b7374ef1ed109b5e2e4c"
+    },
+    {
+      "release": "aio-196807347-connectors",
+      "chartName": "microsoft-aio-connectors",
+      "chartVersion": "1.5.104",
+      "appVersion": "1.5.104",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/aio-connectors/helmchart/microsoft-aio-connectors:1.5.104",
+      "digest": "sha256:81c4e8b89aaef3488acd6f3a4833259dba119e978bf850323d7a8841db1ed5e0"
+    },
+    {
+      "release": "aio-196807347-dataflows",
+      "chartName": "dataflows",
+      "chartVersion": "1.6.9",
+      "appVersion": "1.6.9",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/dataflows:1.6.9",
+      "digest": "sha256:bc43828f8fa5144d3ab6352b6318e6f4d06c2b7d1d12a4219aae7a6cb42bdd4c"
+    },
+    {
+      "release": "aio-196807347-mqttbroker",
+      "chartName": "aio-broker",
+      "chartVersion": "1.6.5",
+      "appVersion": "1.6.5",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/aio-broker:1.6.5",
+      "digest": "sha256:833b62a8856f9ae82c31fbc0dbac9719374e7f47df26ee46f2b0be78bdf7e79e"
+    },
+    {
+      "release": "aio-196807347-schemaregistry",
+      "chartName": "schema-registry",
+      "chartVersion": "1.3.27",
+      "appVersion": "1.3.27",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/adr/schema-registry:1.3.27",
+      "digest": "sha256:fb68f5711f1fd7fad8dfd52f4b9029a92c1f06814a847b8c61c1cf0102fe4fb6"
+    },
+    {
+      "release": "aioobservability",
+      "chartName": "aio-opentelemetry-collector",
+      "chartVersion": "0.2.57",
+      "appVersion": "0.2.57",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/meso/aio-opentelemetry-collector:0.2.57",
+      "digest": "sha256:13e56cdd9c71456e7867fea14446e9e52e3a6fd85c2d7fc799a1f5a509a9a35e"
+    },
+    {
+      "release": "aioobservabilityclustermetrics",
+      "chartName": "aio-opentelemetry-collector",
+      "chartVersion": "0.2.57",
+      "appVersion": "0.2.57",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/meso/aio-opentelemetry-collector:0.2.57",
+      "digest": "sha256:13e56cdd9c71456e7867fea14446e9e52e3a6fd85c2d7fc799a1f5a509a9a35e"
+    },
+    {
+      "release": "aioobservabilityoperator",
+      "chartName": "aio-observability-operator",
+      "chartVersion": "0.2.57",
+      "appVersion": "0.2.57",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/meso/aio-observability-operator:0.2.57",
+      "digest": "sha256:753af13ca27dbb3cb99405edb9ccbed5855231bf49be719e7ef36980df5fc599"
+    },
+    {
+      "release": "azure-iot-operations-fl4ui",
+      "chartName": "azure-iot-operations",
+      "chartVersion": "1.5.87",
+      "appVersion": "1.5.87",
+      "namespace": "azure-iot-operations",
+      "ociRef": "mcr.microsoft.com/azureiotoperations/helm/azure-iot-operations:1.5.87",
+      "digest": "sha256:90706e734c8aeefd81440f2d60a4d26ebe44a232f22a2984153cbdf293bf4310"
+    },
+    {
+      "release": "azure-secret-store",
+      "chartName": "secretsync",
+      "chartVersion": "1.7.1",
+      "appVersion": "1.7.1",
+      "namespace": "azure-secret-store",
+      "ociRef": "oci://mcr.microsoft.com/microsoft.secretsynccontroller/helmchart/rc/secretsync:1.5.2",
+      "digest": "sha256:e5e5dbac44bd2a7cba75fe53057557a25df00224d9429ec21a3f80d3766fa47f"
+    },
+    {
+      "release": "cert-manager",
+      "chartName": "certmanagement",
+      "chartVersion": "1.3.0",
+      "appVersion": "1.3.0",
+      "namespace": "cert-manager",
+      "ociRef": "oci://mcr.microsoft.com/microsoft.certmanagement/helmchart/prod/certmanagement:1.0.0",
+      "digest": "sha256:0ba83ee6d443ce1034d802bf4a63ea10adddd7ddb996b8e7e4bf2e2faef15408"
+    }
+  ]
+}
